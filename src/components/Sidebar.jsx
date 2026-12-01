@@ -1,70 +1,70 @@
-function Sidebar() {
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+
+const mainMenu = [
+  { to: '/', label: 'Dashboard', icon: '🏠', exact: true },
+  { to: '/my-pets', label: 'My Pets', icon: '🐶', also: ['/pets/', '/add-pet'] },
+  { to: '/health-records', label: 'Health Records', icon: '🩺' },
+  { to: '/medicines', label: 'Medicines', icon: '💊' },
+  { to: '/reminders', label: 'Reminders', icon: '📅' },
+];
+
+const otherMenu = [{ to: '/settings', label: 'Settings', icon: '⚙️' }];
+
+export default function Sidebar() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  const isActive = (item) =>
+    item.exact
+      ? pathname === item.to
+      : [item.to, ...(item.also || [])].some((p) => pathname.startsWith(p));
+
+  const renderItem = (item) => (
+    <Link
+      key={item.to}
+      to={item.to}
+      className={`nav-item ${isActive(item) ? 'active' : ''}`}
+    >
+      <span>{item.icon}</span>
+      <span>{item.label}</span>
+    </Link>
+  );
+
+  const handleLogout = () => {
+    if (window.confirm('Do you want to log out?')) {
+      navigate('/');
+    }
+  };
+
   return (
     <aside className="sidebar">
-
-      <div className="sidebar-logo">
+      <Link to="/" className="sidebar-logo">
         <span className="logo-icon">🐾</span>
         <span>PetHealth</span>
-      </div>
+      </Link>
 
       <nav className="sidebar-nav">
+        <div className="nav-title">MAIN MENU</div>
+        {mainMenu.map(renderItem)}
 
-        <p className="nav-title">MAIN MENU</p>
-
-        <a href="#" className="nav-item active">
-          <span>🏠</span>
-          <span>Dashboard</span>
-        </a>
-
-        <a href="#" className="nav-item">
-          <span>🐶</span>
-          <span>My Pets</span>
-        </a>
-
-        <a href="#" className="nav-item">
-          <span>🩺</span>
-          <span>Health Records</span>
-        </a>
-
-        <a href="#" className="nav-item">
-          <span>💊</span>
-          <span>Medicines</span>
-        </a>
-
-        <a href="#" className="nav-item">
-          <span>📅</span>
-          <span>Reminders</span>
-        </a>
-
-        <p className="nav-title bottom-title">OTHER</p>
-
-        <a href="#" className="nav-item">
-          <span>⚙️</span>
-          <span>Settings</span>
-        </a>
-
+        <div className="nav-title bottom-title">OTHER</div>
+        {otherMenu.map(renderItem)}
       </nav>
 
       <div className="sidebar-footer">
-
-        <div className="help-box">
+        <Link to="/settings#help" className="help-box">
           <span className="help-icon">💚</span>
-
           <div>
             <strong>Need help?</strong>
             <p>We're here for you.</p>
           </div>
-        </div>
+        </Link>
 
-        <button className="logout-btn">
-          <span>↪</span>
+        <button className="logout-btn" onClick={handleLogout}>
+          <span>↩</span>
           <span>Logout</span>
         </button>
-
       </div>
-
     </aside>
   );
 }
-
-export default Sidebar;

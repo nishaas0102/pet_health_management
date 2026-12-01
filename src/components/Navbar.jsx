@@ -1,35 +1,51 @@
-function Navbar() {
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { usePets } from '../context/PetContext';
+
+export default function Navbar() {
+  const navigate = useNavigate();
+  const { owner, reminders } = usePets();
+  const [query, setQuery] = useState('');
+
+  const pending = reminders.filter((r) => !r.done).length;
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const q = query.trim();
+    navigate(q ? `/my-pets?q=${encodeURIComponent(q)}` : '/my-pets');
+  };
+
   return (
     <header className="navbar">
-      <div className="navbar-search">
+      <form className="navbar-search" onSubmit={handleSearch}>
         <span>🔍</span>
         <input
           type="text"
           placeholder="Search pets, records..."
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
         />
-      </div>
+      </form>
 
       <div className="navbar-right">
-        <button className="notification-btn">
+        <button
+          className="notification-btn"
+          aria-label="Reminders"
+          onClick={() => navigate('/reminders')}
+        >
           🔔
-          <span className="notification-dot"></span>
+          {pending > 0 && <span className="notification-dot"></span>}
         </button>
 
-        <div className="profile">
-          <div className="profile-avatar">
-            👩
-          </div>
-
+        <Link to="/settings" className="profile">
+          <div className="profile-avatar">🙂</div>
           <div className="profile-info">
-            <strong>Pet Parent</strong>
-            <span>Pet Owner</span>
+            <strong>{owner.name}</strong>
+            <span>{owner.role}</span>
           </div>
-
           <span className="profile-arrow">⌄</span>
-        </div>
+        </Link>
       </div>
     </header>
   );
 }
-
-export default Navbar;

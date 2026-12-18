@@ -11,6 +11,7 @@ export default function Reminders() {
   const [tab, setTab] = useState('upcoming');
   const [showForm, setShowForm] = useState(false);
   const [error, setError] = useState('');
+  const [customType, setCustomType] = useState('');
   const [form, setForm] = useState({
     petId: '',
     type: 'vaccination',
@@ -29,10 +30,19 @@ export default function Reminders() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!form.title.trim()) return setError('Please enter a title.');
+    if (form.type === 'other' && !customType.trim()) {
+      return setError('Please enter the reminder type.');
+    }
     if (form.date < todayISO()) return setError('Please choose today or a future date.');
 
-    addReminder({ ...form, petId: form.petId || pets[0]?.id, title: form.title.trim() });
+    addReminder({
+      ...form,
+      petId: form.petId || pets[0]?.id,
+      type: form.type === 'other' ? customType.trim().toLowerCase() : form.type,
+      title: form.title.trim(),
+    });
     setForm({ ...form, title: '', note: '' });
+    setCustomType('');
     setError('');
     setShowForm(false);
     setTab('upcoming');
@@ -78,7 +88,10 @@ export default function Reminders() {
 
             <label className="form-field">
               <span>Type</span>
-              <select value={form.type} onChange={set('type')}>
+              <select value={form.type} onChange={(e) => {
+                set('type')(e);
+                if (e.target.value !== 'other') setCustomType('');
+              }}>
                 {TYPES.map((t) => (
                   <option key={t} value={t}>
                     {REMINDER_ICONS[t]} {t[0].toUpperCase() + t.slice(1)}
@@ -86,6 +99,17 @@ export default function Reminders() {
                 ))}
               </select>
             </label>
+
+            {form.type === 'other' && (
+              <label className="form-field">
+                <span>Custom reminder type *</span>
+                <input
+                  value={customType}
+                  onChange={(e) => setCustomType(e.target.value)}
+                  placeholder="e.g. Grooming"
+                />
+              </label>
+            )}
 
             <label className="form-field">
               <span>Title *</span>

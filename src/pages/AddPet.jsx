@@ -17,6 +17,7 @@ export default function AddPet() {
     nextCheckup: addDays(30),
     image: '',
   });
+  const [customSpecies, setCustomSpecies] = useState('');
   const [error, setError] = useState('');
 
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
@@ -25,12 +26,16 @@ export default function AddPet() {
     e.preventDefault();
 
     if (!form.name.trim()) return setError('Please enter your pet\'s name.');
+    if (form.species === 'Other' && !customSpecies.trim()) {
+      return setError('Please enter the pet type.');
+    }
     if (form.age === '' || Number(form.age) < 0) return setError('Please enter a valid age.');
     if (form.weight === '' || Number(form.weight) <= 0) return setError('Please enter a valid weight.');
 
     const id = addPet({
       ...form,
       name: form.name.trim(),
+      species: form.species === 'Other' ? customSpecies.trim() : form.species,
       age: Number(form.age),
       weight: Number(form.weight),
       image: form.image.trim() || DEFAULT_IMAGES[form.species] || '',
@@ -60,12 +65,26 @@ export default function AddPet() {
 
           <label className="form-field">
             <span>Type</span>
-            <select value={form.species} onChange={set('species')}>
+            <select value={form.species} onChange={(e) => {
+              set('species')(e);
+              if (e.target.value !== 'Other') setCustomSpecies('');
+            }}>
               {SPECIES.map((s) => (
                 <option key={s}>{s}</option>
               ))}
             </select>
           </label>
+
+          {form.species === 'Other' && (
+            <label className="form-field">
+              <span>Custom pet type *</span>
+              <input
+                value={customSpecies}
+                onChange={(e) => setCustomSpecies(e.target.value)}
+                placeholder="e.g. Hamster"
+              />
+            </label>
+          )}
 
           <label className="form-field">
             <span>Breed</span>

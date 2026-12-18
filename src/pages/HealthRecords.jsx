@@ -11,6 +11,7 @@ export default function HealthRecords() {
   const [filter, setFilter] = useState('All');
   const [showForm, setShowForm] = useState(false);
   const [error, setError] = useState('');
+  const [customType, setCustomType] = useState('');
   const [form, setForm] = useState({
     petId: '',
     type: 'Vaccination',
@@ -29,9 +30,18 @@ export default function HealthRecords() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!form.title.trim()) return setError('Please enter a title.');
+    if (form.type === 'Other' && !customType.trim()) {
+      return setError('Please enter the record type.');
+    }
 
-    addRecord({ ...form, petId: form.petId || pets[0]?.id, title: form.title.trim() });
+    addRecord({
+      ...form,
+      petId: form.petId || pets[0]?.id,
+      type: form.type === 'Other' ? customType.trim() : form.type,
+      title: form.title.trim(),
+    });
     setForm({ ...form, title: '', notes: '' });
+    setCustomType('');
     setError('');
     setShowForm(false);
   };
@@ -76,12 +86,26 @@ export default function HealthRecords() {
 
             <label className="form-field">
               <span>Type</span>
-              <select value={form.type} onChange={set('type')}>
+              <select value={form.type} onChange={(e) => {
+                set('type')(e);
+                if (e.target.value !== 'Other') setCustomType('');
+              }}>
                 {TYPES.map((t) => (
                   <option key={t}>{t}</option>
                 ))}
               </select>
             </label>
+
+            {form.type === 'Other' && (
+              <label className="form-field">
+                <span>Custom record type *</span>
+                <input
+                  value={customType}
+                  onChange={(e) => setCustomType(e.target.value)}
+                  placeholder="e.g. Dental"
+                />
+              </label>
+            )}
 
             <label className="form-field">
               <span>Title *</span>

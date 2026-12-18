@@ -19,6 +19,8 @@ export default function SignupPage() {
   const navigate = useNavigate();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [mobileNumber, setMobileNumber] = useState('');
+  const [notificationChannel, setNotificationChannel] = useState('WhatsApp');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
@@ -31,7 +33,7 @@ export default function SignupPage() {
     setError('');
     setSubmitting(true);
     try {
-      await register(name, email, password);
+      await register(name, email, password, mobileNumber, notificationChannel);
       navigate('/', { replace: true });
     } catch (err) {
       setError(err.message);
@@ -62,6 +64,39 @@ export default function SignupPage() {
               onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
           </span>
         </label>
+
+        <label>
+          Mobile number
+          <span className="pa-input">
+            <i aria-hidden="true">📱</i>
+            <input
+              type="tel"
+              placeholder="+91 98765 43210"
+              value={mobileNumber}
+              onChange={(e) => setMobileNumber(e.target.value)}
+              autoComplete="tel"
+              required
+            />
+          </span>
+        </label>
+
+        <fieldset className="pa-notification">
+          <legend>Reminder preference</legend>
+          <div className="pa-channel-options">
+            {['WhatsApp', 'Email', 'SMS'].map((channel) => (
+              <label key={channel}>
+                <input
+                  type="radio"
+                  name="notification-channel"
+                  value={channel}
+                  checked={notificationChannel === channel}
+                  onChange={(e) => setNotificationChannel(e.target.value)}
+                />
+                <span>{channel === 'WhatsApp' ? '💬 WhatsApp' : channel === 'Email' ? '✉️ Email' : '📩 SMS'}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
         <label>
           Password

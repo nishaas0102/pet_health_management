@@ -18,7 +18,7 @@ export default function EnvironmentBanner() {
         boxShadow: '0 8px 25px rgba(0, 0, 0, 0.35)',
       }}
     >
-      🐾 PetHealth | Environment: {env}
+      🐾 PetParadise | Environment: {env}
     </div>
   );
 }

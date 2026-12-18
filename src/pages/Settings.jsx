@@ -66,7 +66,7 @@ export default function Settings() {
       </section>
 
       <section className="panel form-panel" id="help">
-        <h2>✨ PetHealth AI</h2>
+        <h2>✨ PetParadise AI</h2>
         <p className="muted">
           Ask general questions about pet care, nutrition, behaviour, exercise and animal wellbeing.
         </p>

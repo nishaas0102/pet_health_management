@@ -17,7 +17,7 @@ export default function PetAuthLayout({ title, subtitle, children }) {
 
       <section className="pa-card">
         <aside className="pa-feature">
-          <Link to="/" className="pa-logo">🐾 <span>PetHealth</span></Link>
+          <Link to="/" className="pa-logo">🐾 <span>PetParadise</span></Link>
 
           <div className="pa-feature-body">
             <span className="pa-badge">✨ Smart care for your pets</span>

@@ -135,6 +135,55 @@
 .pa-switch a { color: #00e6a8; font-weight: 800; text-decoration: none; }
 .pa-switch a:hover { text-decoration: underline; }
 
+.pa-notification {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.pa-notification legend {
+  margin-bottom: 8px;
+  color: #aab3c7;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pa-channel-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pa-channel-options label {
+  display: block;
+  cursor: pointer;
+}
+
+.pa-channel-options input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pa-channel-options span {
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #293248;
+  border-radius: 10px;
+  background: #0d121d;
+  color: #9da7ba;
+  font-size: 13px;
+  text-align: center;
+}
+
+.pa-channel-options input:checked + span {
+  border-color: #00e6a8;
+  background: rgba(0, 230, 168, 0.12);
+  color: #75f6d5;
+  box-shadow: 0 0 12px rgba(0, 230, 168, 0.12);
+}
+
 /* mobile */
 @media (max-width: 860px) {
   .pa-card { grid-template-columns: 1fr; }

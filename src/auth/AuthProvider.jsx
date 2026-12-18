@@ -26,9 +26,20 @@ async function localAuthenticate(mode, values) {
       throw new Error('An account with this email already exists');
     }
     if (!values.name.trim()) throw new Error('Name is required');
+    if (!values.mobileNumber.trim()) throw new Error('Mobile number is required');
+    if (!/^[+]?[\d\s()-]{7,20}$/.test(values.mobileNumber.trim())) {
+      throw new Error('Enter a valid mobile number');
+    }
     if (values.password.length < 8) throw new Error('Password must be at least 8 characters');
 
-    const user = { id: `local-${Date.now()}`, name: values.name.trim(), email, role: 'Pet Owner' };
+    const user = {
+      id: `local-${Date.now()}`,
+      name: values.name.trim(),
+      email,
+      mobileNumber: values.mobileNumber.trim(),
+      notificationChannel: values.notificationChannel,
+      role: 'Pet Owner',
+    };
     accounts.push({ ...user, passwordHash: await hashPassword(values.password) });
     localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(accounts));
     return { token: `local-${Date.now()}`, user };
@@ -41,7 +52,14 @@ async function localAuthenticate(mode, values) {
   }
   return {
     token: `local-${Date.now()}`,
-    user: { id: account.id, name: account.name, email: account.email, role: account.role },
+    user: {
+      id: account.id,
+      name: account.name,
+      email: account.email,
+      mobileNumber: account.mobileNumber,
+      notificationChannel: account.notificationChannel,
+      role: account.role,
+    },
   };
 }
 
@@ -79,8 +97,14 @@ export function AuthProvider({ children }) {
   const login = (email, password) =>
     authenticate('/api/auth/login', { email, password });
 
-  const register = (name, email, password) =>
-    authenticate('/api/auth/register', { name, email, password });
+  const register = (name, email, password, mobileNumber, notificationChannel) =>
+    authenticate('/api/auth/register', {
+      name,
+      email,
+      password,
+      mobileNumber,
+      notificationChannel,
+    });
 
   const logout = () => {
     localStorage.removeItem(TOKEN_KEY);

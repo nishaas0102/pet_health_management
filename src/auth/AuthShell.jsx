@@ -5,7 +5,7 @@ export default function AuthShell({ title, subtitle, children }) {
     <main className="auth-page">
       <section className="auth-card auth-card-featured">
         <aside className="auth-feature">
-          <Link to="/" className="auth-logo">🐾 <span>PetHealth</span></Link>
+          <Link to="/" className="auth-logo">🐾 <span>PetParadise</span></Link>
           <div className="auth-feature-content">
             <span className="auth-feature-icon">🩺</span>
             <h2>Care for every little heartbeat.</h2>

@@ -43,7 +43,7 @@ export default function Sidebar() {
     <aside className="sidebar">
       <Link to="/" className="sidebar-logo">
         <span className="logo-icon">🐾</span>
-        <span>PetHealth</span>
+        <span>PetParadise</span>
       </Link>
 
       <nav className="sidebar-nav">

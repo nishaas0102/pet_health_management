@@ -63,7 +63,7 @@ export default function LoginPage() {
         </button>
       </form>
 
-      <p className="pa-switch">New to PetHealth? <Link to="/signup">Create an account</Link></p>
+      <p className="pa-switch">New to PetParadise? <Link to="/signup">Create an account</Link></p>
     </PetAuthLayout>
   );
 }

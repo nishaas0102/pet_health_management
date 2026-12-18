@@ -39,7 +39,7 @@ export default function AIAssistant() {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      text: 'Hi! I’m PetHealth AI. Ask me a general question about pet care, nutrition, behaviour, exercise, or animal wellbeing.',
+      text: 'Hi! I’m PetParadise AI. Ask me a general question about pet care, nutrition, behaviour, exercise, or animal wellbeing.',
     },
   ]);
   const [question, setQuestion] = useState('');
@@ -112,7 +112,7 @@ export default function AIAssistant() {
             value={question}
             onChange={(event) => setQuestion(event.target.value)}
             placeholder="Ask about pet care..."
-            aria-label="Ask PetHealth AI"
+            aria-label="Ask PetParadise AI"
           />
           <button type="submit" disabled={!question.trim() || thinking} aria-label="Send question">
             ➤

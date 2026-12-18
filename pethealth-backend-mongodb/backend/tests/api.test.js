@@ -36,7 +36,7 @@ before(async () => {
   await mongoose.connection.dropDatabase();
   await Promise.all(Object.values(mongoose.models).map((m) => m.init())); // build unique indexes
   server = createApp().listen(0);
-  base = `https://pet-health-management.onrender.com:${server.address().port}`;
+  base = `http://localhost:${server.address().port}`;
 });
 after(async () => {
   server.close();

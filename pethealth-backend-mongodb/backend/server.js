@@ -9,7 +9,7 @@ try {
 }
 
 const server = createApp().listen(env.port, () => {
-  console.log(`PetHealth API running at https://pet-health-management.onrender.com:${env.port} (${env.nodeEnv})`);
+  console.log(`PetHealth API running at http://localhost:${env.port} (${env.nodeEnv})`);
 });
 
 const shutdown = (signal) => {

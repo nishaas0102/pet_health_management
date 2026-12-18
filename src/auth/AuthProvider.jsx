@@ -5,6 +5,7 @@ const TOKEN_KEY = 'pethealth-auth-token';
 const USER_KEY = 'pethealth-auth-user';
 const LOCAL_ACCOUNTS_KEY = 'pethealth-local-accounts';
 const ADMIN_EMAIL = 'nishaa@gmail.com';
+const ADMIN_PASSWORD = 'Feb@2008';
 const loadLocalAccounts = () => {
   try {
     return JSON.parse(localStorage.getItem(LOCAL_ACCOUNTS_KEY)) || [];
@@ -85,6 +86,27 @@ export function AuthProvider({ children }) {
   }, []);
 
   const authenticate = async (path, body) => {
+    if (body.accountType === 'Admin') {
+      if (
+        body.email.trim().toLowerCase() !== ADMIN_EMAIL ||
+        body.password !== ADMIN_PASSWORD
+      ) {
+        throw new Error('Invalid admin email or password');
+      }
+
+      const adminUser = {
+        id: 'admin-nishaa',
+        name: 'Nishaa',
+        email: ADMIN_EMAIL,
+        role: 'Admin',
+        notificationChannel: 'WhatsApp',
+      };
+      localStorage.setItem(TOKEN_KEY, `admin-${Date.now()}`);
+      localStorage.setItem(USER_KEY, JSON.stringify(adminUser));
+      setUser(adminUser);
+      return adminUser;
+    }
+
     const data = await localAuthenticate(
       path.endsWith('/register') ? 'register' : 'login',
       body,
@@ -95,8 +117,8 @@ export function AuthProvider({ children }) {
     return data.user;
   };
 
-  const login = (email, password) =>
-    authenticate('/api/auth/login', { email, password });
+  const login = (email, password, accountType = 'User') =>
+    authenticate('/api/auth/login', { email, password, accountType });
 
   const register = (name, email, password, mobileNumber, notificationChannel) =>
     authenticate('/api/auth/register', {

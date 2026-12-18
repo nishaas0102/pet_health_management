@@ -16,6 +16,7 @@ import Settings from './pages/Settings';
 import LoginPage from './auth/LoginPage';
 import SignupPage from './auth/SignupPage';
 import ProtectedRoute from './auth/ProtectedRoute';
+import AIAssistant from './pages/AIAssistant';
 
 export default function App() {
   const { pathname, hash } = useLocation();
@@ -51,6 +52,7 @@ export default function App() {
                   <Route path="/medicines" element={<Medicines />} />
                   <Route path="/reminders" element={<Reminders />} />
                   <Route path="/settings" element={<Settings />} />
+                  <Route path="/ai-assistant" element={<AIAssistant />} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
               </div>

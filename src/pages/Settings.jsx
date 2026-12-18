@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { usePets } from '../context/PetContext';
 
 export default function Settings() {
@@ -65,11 +66,13 @@ export default function Settings() {
       </section>
 
       <section className="panel form-panel" id="help">
-        <h2>💚 Need help?</h2>
+        <h2>✨ PetHealth AI</h2>
         <p className="muted">
-          Add a pet from the dashboard, then use Health Records, Medicines and Reminders to keep
-          their care on track. Replace this text with your own support contact.
+          Ask general questions about pet care, nutrition, behaviour, exercise and animal wellbeing.
         </p>
+        <Link to="/ai-assistant" className="primary-btn link-btn">
+          Open Pet Assistant
+        </Link>
       </section>
     </main>
   );

@@ -55,11 +55,11 @@ export default function Sidebar() {
       </nav>
 
       <div className="sidebar-footer">
-        <Link to="/settings#help" className="help-box">
-          <span className="help-icon">💚</span>
+        <Link to="/ai-assistant" className="help-box ai-assistant-box">
+          <span className="help-icon">✦</span>
           <div>
-            <strong>Need help?</strong>
-            <p>We're here for you.</p>
+            <strong>Pet Assistant</strong>
+            <p>Ask me about pets</p>
           </div>
         </Link>
 

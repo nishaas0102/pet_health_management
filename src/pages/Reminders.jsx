@@ -163,8 +163,11 @@ export default function Reminders() {
                     type="checkbox"
                     className="check"
                     checked={r.done}
-                    onChange={() => toggleReminder(r.id)}
-                    aria-label="Mark as done"
+                    onChange={() => {
+                      toggleReminder(r.id);
+                      setTab(r.done ? 'upcoming' : 'done');
+                    }}
+                    aria-label={r.done ? 'Move to upcoming' : 'Mark as completed'}
                   />
                   <span className="reminder-row-icon">{REMINDER_ICONS[r.type] || '🔔'}</span>
 

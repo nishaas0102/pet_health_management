@@ -4,6 +4,7 @@ const AuthContext = createContext(null);
 const TOKEN_KEY = 'pethealth-auth-token';
 const USER_KEY = 'pethealth-auth-user';
 const LOCAL_ACCOUNTS_KEY = 'pethealth-local-accounts';
+const ADMIN_EMAIL = 'nishaa@gmail.com';
 const loadLocalAccounts = () => {
   try {
     return JSON.parse(localStorage.getItem(LOCAL_ACCOUNTS_KEY)) || [];
@@ -38,7 +39,7 @@ async function localAuthenticate(mode, values) {
       email,
       mobileNumber: values.mobileNumber.trim(),
       notificationChannel: values.notificationChannel,
-      role: 'Pet Owner',
+      role: email === ADMIN_EMAIL ? 'Admin' : 'Pet Owner',
     };
     accounts.push({ ...user, passwordHash: await hashPassword(values.password) });
     localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(accounts));
@@ -58,7 +59,7 @@ async function localAuthenticate(mode, values) {
       email: account.email,
       mobileNumber: account.mobileNumber,
       notificationChannel: account.notificationChannel,
-      role: account.role,
+      role: account.email === ADMIN_EMAIL ? 'Admin' : 'Pet Owner',
     },
   };
 }

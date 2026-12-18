@@ -1,8 +1,9 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { addDays, DEFAULT_IMAGES } from '../utils/helpers';
+import { useAuth } from '../auth/AuthProvider';
 
 const PetContext = createContext(null);
-const STORAGE_KEY = 'pethealth-data-v1';
+const BASE_STORAGE_KEY = 'pethealth-data-v1';
 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
@@ -31,25 +32,39 @@ const makeSeed = () => ({
   ],
 });
 
-const load = () => {
+const makeEmpty = (owner = 'Pet Parent') => ({
+  owner: { name: owner, role: 'Pet Owner' },
+  pets: [],
+  records: [],
+  medicines: [],
+  reminders: [],
+});
+
+const load = (storageKey, user) => {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : makeSeed();
+    const saved = localStorage.getItem(storageKey);
+    return saved ? JSON.parse(saved) : makeEmpty(user?.name || 'Pet Parent');
   } catch {
-    return makeSeed();
+    return makeEmpty(user?.name || 'Pet Parent');
   }
 };
 
 export function PetProvider({ children }) {
-  const [data, setData] = useState(load);
+  const { user } = useAuth();
+  const storageKey = user ? `${BASE_STORAGE_KEY}:${user.id}` : `${BASE_STORAGE_KEY}:guest`;
+  const [data, setData] = useState(() => load(storageKey, user));
+
+  useEffect(() => {
+    setData(load(storageKey, user));
+  }, [storageKey, user?.id]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      localStorage.setItem(storageKey, JSON.stringify(data));
     } catch {
       /* storage full or blocked - ignore */
     }
-  }, [data]);
+  }, [data, storageKey]);
 
   const addItem = (key, item) =>
     setData((d) => ({ ...d, [key]: [...d[key], { ...item, id: uid() }] }));

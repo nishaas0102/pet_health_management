@@ -14,7 +14,7 @@ const otherMenu = [{ to: '/settings', label: 'Settings', icon: '⚙️' }];
 export default function Sidebar() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
 
   const isActive = (item) =>
     item.exact
@@ -52,6 +52,15 @@ export default function Sidebar() {
 
         <div className="nav-title bottom-title">OTHER</div>
         {otherMenu.map(renderItem)}
+        {user?.role === 'Admin' && (
+          <Link
+            to="/admin"
+            className={`nav-item ${isActive({ to: '/admin' }) ? 'active' : ''}`}
+          >
+            <span>👑</span>
+            <span>Admin Dashboard</span>
+          </Link>
+        )}
       </nav>
 
       <div className="sidebar-footer">

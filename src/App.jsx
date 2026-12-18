@@ -13,6 +13,9 @@ import HealthRecords from './pages/HealthRecords';
 import Medicines from './pages/Medicines';
 import Reminders from './pages/Reminders';
 import Settings from './pages/Settings';
+import LoginPage from './auth/LoginPage';
+import SignupPage from './auth/SignupPage';
+import ProtectedRoute from './auth/ProtectedRoute';
 
 export default function App() {
   const { pathname, hash } = useLocation();
@@ -27,25 +30,34 @@ export default function App() {
   }, [pathname, hash]);
 
   return (
-    <>
-      <EnvironmentBanner />
-      <Sidebar />
-
-      <div className="main-content">
-        <Navbar />
-
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/my-pets" element={<MyPets />} />
-          <Route path="/pets/:id" element={<PetProfile />} />
-          <Route path="/add-pet" element={<AddPet />} />
-          <Route path="/health-records" element={<HealthRecords />} />
-          <Route path="/medicines" element={<Medicines />} />
-          <Route path="/reminders" element={<Reminders />} />
-          <Route path="/settings" element={<Settings />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </div>
-    </>
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/signup" element={<SignupPage />} />
+      <Route element={<ProtectedRoute />}>
+        <Route
+          path="*"
+          element={
+            <>
+              <EnvironmentBanner />
+              <Sidebar />
+              <div className="main-content">
+                <Navbar />
+                <Routes>
+                  <Route path="/" element={<Dashboard />} />
+                  <Route path="/my-pets" element={<MyPets />} />
+                  <Route path="/pets/:id" element={<PetProfile />} />
+                  <Route path="/add-pet" element={<AddPet />} />
+                  <Route path="/health-records" element={<HealthRecords />} />
+                  <Route path="/medicines" element={<Medicines />} />
+                  <Route path="/reminders" element={<Reminders />} />
+                  <Route path="/settings" element={<Settings />} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+              </div>
+            </>
+          }
+        />
+      </Route>
+    </Routes>
   );
 }

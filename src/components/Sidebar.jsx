@@ -1,4 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth/AuthProvider';
 
 const mainMenu = [
   { to: '/', label: 'Dashboard', icon: '🏠', exact: true },
@@ -13,6 +14,7 @@ const otherMenu = [{ to: '/settings', label: 'Settings', icon: '⚙️' }];
 export default function Sidebar() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
   const isActive = (item) =>
     item.exact
@@ -32,7 +34,8 @@ export default function Sidebar() {
 
   const handleLogout = () => {
     if (window.confirm('Do you want to log out?')) {
-      navigate('/');
+      logout();
+      navigate('/login', { replace: true });
     }
   };
 

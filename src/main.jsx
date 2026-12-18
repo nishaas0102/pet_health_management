@@ -5,13 +5,16 @@ import './index.css'; // your dashboard CSS (Dashboard.css content)
 import './pages.css'; // new pages CSS
 import App from './App.jsx';
 import { PetProvider } from './context/PetContext.jsx';
+import { AuthProvider } from './auth/AuthProvider.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <PetProvider>
-        <App />
-      </PetProvider>
+      <AuthProvider>
+        <PetProvider>
+          <App />
+        </PetProvider>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>
 );

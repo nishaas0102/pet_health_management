@@ -11,7 +11,6 @@ export default function LoginPage() {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [accountType, setAccountType] = useState('User');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -21,7 +20,7 @@ export default function LoginPage() {
     setError('');
     setSubmitting(true);
     try {
-      await login(email, password, accountType);
+      await login(email, password);
       navigate(redirectTo, { replace: true });
     } catch (err) {
       setError(err.message);
@@ -34,24 +33,6 @@ export default function LoginPage() {
     <PetAuthLayout title="Welcome back 🐶" subtitle="Log in to check on your pets">
       <form className="pa-form" onSubmit={submit}>
         {error && <div className="pa-error">⚠️ {error}</div>}
-
-        <fieldset className="pa-notification">
-          <legend>Login as</legend>
-          <div className="pa-channel-options">
-            {['User', 'Admin'].map((type) => (
-              <label key={type}>
-                <input
-                  type="radio"
-                  name="login-account-type"
-                  value={type}
-                  checked={accountType === type}
-                  onChange={(e) => setAccountType(e.target.value)}
-                />
-                <span>{type === 'Admin' ? '👑 Admin' : '🐾 User'}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
 
         <label>
           Email

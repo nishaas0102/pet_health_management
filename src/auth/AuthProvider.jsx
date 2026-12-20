@@ -4,8 +4,6 @@ const AuthContext = createContext(null);
 const TOKEN_KEY = 'pethealth-auth-token';
 const USER_KEY = 'pethealth-auth-user';
 const LOCAL_ACCOUNTS_KEY = 'pethealth-local-accounts';
-const ADMIN_EMAIL = 'nishaa@gmail.com';
-const ADMIN_PASSWORD = 'Feb@2008';
 const loadLocalAccounts = () => {
   try {
     return JSON.parse(localStorage.getItem(LOCAL_ACCOUNTS_KEY)) || [];
@@ -40,7 +38,7 @@ async function localAuthenticate(mode, values) {
       email,
       mobileNumber: values.mobileNumber.trim(),
       notificationChannel: values.notificationChannel,
-      role: email === ADMIN_EMAIL ? 'Admin' : 'Pet Owner',
+      role: 'Pet Owner',
     };
     accounts.push({ ...user, passwordHash: await hashPassword(values.password) });
     localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(accounts));
@@ -60,7 +58,7 @@ async function localAuthenticate(mode, values) {
       email: account.email,
       mobileNumber: account.mobileNumber,
       notificationChannel: account.notificationChannel,
-      role: account.email === ADMIN_EMAIL ? 'Admin' : 'Pet Owner',
+      role: 'Pet Owner',
     },
   };
 }
@@ -86,27 +84,6 @@ export function AuthProvider({ children }) {
   }, []);
 
   const authenticate = async (path, body) => {
-    if (body.accountType === 'Admin') {
-      if (
-        body.email.trim().toLowerCase() !== ADMIN_EMAIL ||
-        body.password !== ADMIN_PASSWORD
-      ) {
-        throw new Error('Invalid admin email or password');
-      }
-
-      const adminUser = {
-        id: 'admin-nishaa',
-        name: 'Nishaa',
-        email: ADMIN_EMAIL,
-        role: 'Admin',
-        notificationChannel: 'WhatsApp',
-      };
-      localStorage.setItem(TOKEN_KEY, `admin-${Date.now()}`);
-      localStorage.setItem(USER_KEY, JSON.stringify(adminUser));
-      setUser(adminUser);
-      return adminUser;
-    }
-
     const data = await localAuthenticate(
       path.endsWith('/register') ? 'register' : 'login',
       body,
